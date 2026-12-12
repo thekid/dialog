@@ -37,14 +37,17 @@ jobs:
         key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
         restore-keys: ${{ runner.os }}-composer-
 
+    - name: Install XP runners
+      shell: bash
+      run: curl -sSL https://github.com/xp-runners/evolution/releases/download/v10.0.0/xp-${RUNNER_OS,,}-amd64-10.0.0.tar.gz | tar xvz
+
     - name: Install dependencies
       run: >
-        curl -sSL https://github.com/xp-runners/reference/releases/download/v9.3.0/xp-run-9.3.0.sh > xp-run &&
         composer install --prefer-dist --no-scripts &&
         echo "vendor/autoload.php" > composer.pth
 
     - name: Bundle assets
-      run: sh xp-run xp.frontend.BundleRunner -m src/main/webapp/assets/manifest.json src/main/webapp/assets
+      run: ./xp bundle -m src/main/webapp/assets/manifest.json src/main/webapp/assets
 
     - name: Run tests
-      run: sh xp-run xp.test.Runner src/it/php --dsn=mongodb://localhost:${{ job.services.mongodb.ports[27017] }}
+      run: ./xp test src/it/php --dsn=mongodb://localhost:${{ job.services.mongodb.ports[27017] }}
