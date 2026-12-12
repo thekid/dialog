@@ -47,13 +47,9 @@ jobs:
         key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
         restore-keys: ${{ runner.os }}-composer-
 
-    - name: Install Windows XP runners
-      if: runner.os == 'Windows'
-      run: curl -sSL https://github.com/xp-runners/evolution/releases/download/v10.0.0/xp-windows-amd64-10.0.0.tar.gz | tar xvz
-
-    - name: Install Linux XP runners
-      if: runner.os == 'Linux'
-      run: curl -sSL https://github.com/xp-runners/evolution/releases/download/v10.0.0/xp-linux-amd64-10.0.0.tar.gz | tar xvz
+    - name: Install XP runners
+      shell: bash
+      run: curl -sSL https://github.com/xp-runners/evolution/releases/download/v10.0.0/xp-${RUNNER_OS,,}-amd64-10.0.0.tar.gz | tar xvz
 
     - name: Install dependencies
       run: >
